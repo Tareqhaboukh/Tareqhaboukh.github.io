@@ -553,15 +553,15 @@
 
     <!-- NAVIGATION -->
     <nav class="box top">
-      <button class="nav-btn active" onclick="showContent('about')">About</button>
-      <button class="nav-btn" onclick="showContent('projects')">Projects and Work Samples</button>
+      <button class="nav-btn active" onclick="showContent('projects')">Projects and Work Samples</button>
+      <button class="nav-btn" onclick="showContent('about')">About</button>
       <!-- <button class="nav-btn" onclick="showContent('experience')">Experience</button> -->
       <button class="nav-btn skills-btn" onclick="showContent('skills-mobile')">Skills</button>
     </nav>
 
     <!-- MAIN CONTENT -->
     <main class="box middle">
-      <div id="about" class="tab-content active-content">
+      <div id="about" class="tab-content">
         <div class="info-card">
           <h2 style="color: #006064;">About Me</h2>
           <p>Dynamic professional with 7+ years of experience in business and data analytics. Well-versed in performance monitoring, ETL workflows, predictive analytics, and data visualization using Power BI and Tableau. Skilled in delivering actionable insights, optimizing processes, and collaborating across cross-functional teams to drive business performance and realize process improvements</p>
@@ -624,9 +624,29 @@
         </div>
       </div>
 
-      <div id="projects" class="tab-content">
+      <div id="projects" class="tab-content active-content">
         <!-- <h2 style="color: #006064;">Projects and work samples</h2> -->
         <div class="project-list">
+
+          <div class="project-card">
+            <h3>
+              <a href="rfm-dashboard.html" target="_blank" rel="noopener noreferrer">
+                RavenMart Customer Segmentation Dashboard
+              </a>
+            </h3>
+            <div class="project-content">
+              <a class="project-link" href="rfm-dashboard.html" target="_blank" rel="noopener noreferrer">
+                <div class="project-img">
+                  <img src="images/rfm-hero.jpg" alt="RavenMart customer segmentation dashboard preview"/>
+                </div>
+              </a>
+              <div class="project-info">
+                <p>
+                  This project analyzes 34,500 orders from RavenMart, an online store in a business analytics case study. Power Query is used to prepare the data and group customers with RFM segmentation. An Excel dashboard then looks at customer value, delivery performance, returns and growth opportunities.
+                </p>
+              </div>
+            </div>
+          </div>
 
           <div class="project-card">
             <h3>

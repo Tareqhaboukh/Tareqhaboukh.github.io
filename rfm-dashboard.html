@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RavenMart Customer Segmentation Dashboard</title>
+  <meta name="author" content="Tareq Haboukh">
+  <meta name="description" content="RFM customer segmentation and executive dashboard built in Excel with Power Query.">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #222;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      position: relative;
+      height: 400px;
+      background-image: url('images/rfm-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 40px;
+      color: white;
+    }
+
+    .hero-meta {
+      font-size: 14px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 300;
+      margin: 0 0 24px 0;
+      line-height: 1.1;
+    }
+
+    .hero-author {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: rgba(255,255,255,0.9);
+    }
+
+    .hero-date {
+    font-size: 18px;
+    font-weight: bold;
+    }
+
+    .photo-credit {
+    position: absolute;
+    right: 20px;
+
+    z-index: 2;
+    font-size: 8pt;
+    color: rgba(255,255,255,0.45);
+    font-weight: 400;
+    }
+
+    .photo-credit a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    }
+
+    .photo-credit a:hover {
+    text-decoration: underline;
+    }
+
+    /* ARTICLE CONTAINER */
+
+    .article-wrapper {
+      max-width: 900px;
+      margin: -60px auto 60px auto;
+      position: relative;
+      z-index: 2;
+      padding: 0 30px;
+    }
+
+    .article-container {
+      background: white;
+      padding: 0.9in;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    /* ARTICLE BODY */
+
+    .article-body {
+      font-size: 12pt;
+      line-height: 2;
+      text-align: justify;
+    }
+
+    .article-body h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 12px;
+      margin-bottom: 12pt;
+}
+
+    .article-body p {
+      margin-bottom: 12pt;
+    }
+
+    /* APA REFERENCES */
+
+    .references p {
+      padding-left: 0.5in;
+      text-indent: -0.5in;
+    }
+
+    /* IMAGE */
+
+    .article-body img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 30px 0;
+      display: block;
+    }
+
+    .download-button {
+      display: inline-block;
+      background: #217346;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .download-button:hover {
+      background: #185c37;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+
+      .hero {
+        height: 340px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .article-container {
+        padding: 35px;
+      }
+
+      .article-wrapper {
+        margin-top: -50px;
+      }
+    }
+  
+    .article-body h3 { font-size: 12pt; font-weight: bold; margin: 28px 0 12px 0; }
+    .article-body ul, .article-body ol { padding-left: 24px; }
+
+    .article-body img { margin: 20px 0 6px 0; box-sizing: border-box; }
+    .caption { font-size: 10pt; line-height: 1.5; color: #666; text-align: left; margin-top: 0; }
+
+    /* TABLES */
+    .table-scroll { overflow-x: auto; margin: 16px 0 8px 0; border: 1px solid #ddd; }
+    .article-body table { border-collapse: collapse; width: 100%; font-size: 9.5pt; line-height: 1.5; text-align: left; }
+    .article-body th, .article-body td { border: 1px solid #e1e1e1; padding: 8px 10px; white-space: nowrap; }
+    .article-body th { background: #f5f6f8; font-weight: 600; }
+    .article-body tr:nth-child(even) td { background: #fafafa; }
+    .article-body table.wrap td { white-space: normal; }
+
+    /* CODE */
+    .article-body pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 9.5pt; line-height: 1.55; text-align: left; }
+    code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-meta">
+        Business Analytics • Power Query • RFM Segmentation
+      </div>
+
+      <h1>RavenMart Customer Segmentation Dashboard</h1>
+
+      <div class="hero-author">
+        Tareq Haboukh
+      </div>
+
+      <div class="hero-date">
+        December 21, 2026
+      </div>
+
+      <div class="photo-credit">
+        Photo by
+        <a href="https://unsplash.com/@goumbik" target="_blank">Lukas Blazek</a>
+        on
+        <a href="https://unsplash.com/photos/turned-on-black-and-grey-laptop-computer-mcSDtbWXUZU" target="_blank">Unsplash</a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="article-wrapper">
+    <article class="article-container">
+      <div class="article-body">
+
+        <h2>Project description</h2>
+        <p>This project looks at the customers of RavenMart, an online store in a business analytics case study. The data has 34,500 orders from September 2023 to September 2025. My goal was to find out which customers bring the most value, where the business has problems, and where it can grow.</p>
+        <p>I used Excel for the whole project. I cleaned and shaped the data with Power Query, grouped the customers with RFM segmentation, and built an executive dashboard with PivotTables, PivotCharts and slicers.</p>
+
+        <h2>The dashboard</h2>
+
+        <h3>Segment overview</h3>
+        <a href="images/rfm-dashboard.png" target="_blank"><img src="images/rfm-dashboard-segments.png" alt="Executive summary, a heat map of the six customer segments and a chart of segment value against return rate"></a>
+        <p class="caption">Executive summary, segment heat map, and revenue and profit share against return rate. Click any dashboard to see it full size.</p>
+
+        <h3>Performance and risk</h3>
+        <a href="images/rfm-dashboard.png" target="_blank"><img src="images/rfm-dashboard-performance.png" alt="Charts of delivery time, on-time delivery by region, and return rate by category and payment method"></a>
+        <p class="caption">Delivery time, on-time delivery by region, and return rates by category and payment method.</p>
+
+        <h3>Growth opportunities</h3>
+        <a href="images/rfm-dashboard.png" target="_blank"><img src="images/rfm-dashboard-growth.png" alt="Charts of new and returning customers by month and the effect of discounts on orders"></a>
+        <p class="caption">New and returning customers by month, and how discounts relate to order value, quantity and returns.</p>
+
+        <h3>Main findings</h3>
+        <ul>
+          <li>Champions are 17% of customers but bring in 35% of revenue.</li>
+          <li>New and Lost customers return the most orders (about 11% and 9%).</li>
+          <li>The East region delivers only 37% of orders within 5 days. North and Central are at about 92%.</li>
+          <li>Fashion (8.2%) and Electronics (7.2%) have the highest return rates. Fashion paid with PayPal reaches 11.2%.</li>
+          <li>Bigger discounts did not come with more items per order.</li>
+        </ul>
+
+        <h2>The data</h2>
+        <p>The raw data has one row for each order and 17 columns. It covers the product, price, discount, payment method, delivery, region, returns and basic customer details. Below is a sample of the first 10 rows. Scroll sideways to see all the columns.</p>
+        <div class="table-scroll">
+        <table>
+<tr><th>row</th><th>order_id</th><th>customer_id</th><th>product_id</th><th>category</th><th>price</th><th>discount</th><th>quantity</th><th>payment_method</th><th>order_date</th><th>delivery_time_days</th><th>region</th><th>returned</th><th>total_amount</th><th>shipping_cost</th><th>profit_margin</th><th>customer_age</th><th>customer_gender</th></tr>
+<tr><td>1</td><td>O100000</td><td>C17270</td><td>P234890</td><td>Home</td><td>164.08</td><td>0.15</td><td>1</td><td>Credit Card</td><td>2023-12-23</td><td>4</td><td>West</td><td>No</td><td>139.47</td><td>7.88</td><td>31.17</td><td>60</td><td>Female</td></tr>
+<tr><td>2</td><td>O100001</td><td>C17603</td><td>P228204</td><td>Grocery</td><td>24.73</td><td>0.00</td><td>1</td><td>Credit Card</td><td>2025-04-03</td><td>6</td><td>South</td><td>No</td><td>24.73</td><td>4.60</td><td>-2.62</td><td>37</td><td>Male</td></tr>
+<tr><td>3</td><td>O100002</td><td>C10860</td><td>P213892</td><td>Electronics</td><td>175.58</td><td>0.05</td><td>1</td><td>Credit Card</td><td>2024-10-08</td><td>4</td><td>North</td><td>No</td><td>166.80</td><td>6.58</td><td>13.44</td><td>34</td><td>Male</td></tr>
+<tr><td>4</td><td>O100003</td><td>C15390</td><td>P208689</td><td>Electronics</td><td>63.67</td><td>0.00</td><td>1</td><td>UPI</td><td>2024-09-14</td><td>6</td><td>South</td><td>No</td><td>63.67</td><td>5.50</td><td>2.14</td><td>21</td><td>Female</td></tr>
+<tr><td>5</td><td>O100004</td><td>C15226</td><td>P228063</td><td>Home</td><td>16.33</td><td>0.15</td><td>1</td><td>COD</td><td>2024-12-21</td><td>6</td><td>East</td><td>No</td><td>13.88</td><td>2.74</td><td>1.15</td><td>39</td><td>Male</td></tr>
+<tr><td>6</td><td>O100005</td><td>C15191</td><td>P214062</td><td>Beauty</td><td>53.91</td><td>0.10</td><td>2</td><td>Credit Card</td><td>2024-04-14</td><td>5</td><td>South</td><td>No</td><td>97.04</td><td>6.32</td><td>37.35</td><td>35</td><td>Female</td></tr>
+<tr><td>7</td><td>O100006</td><td>C13772</td><td>P201363</td><td>Electronics</td><td>266.50</td><td>0.00</td><td>1</td><td>PayPal</td><td>2025-05-20</td><td>5</td><td>East</td><td>No</td><td>266.50</td><td>9.10</td><td>22.88</td><td>49</td><td>Male</td></tr>
+<tr><td>8</td><td>O100007</td><td>C13092</td><td>P216691</td><td>Beauty</td><td>9.98</td><td>0.00</td><td>1</td><td>Credit Card</td><td>2023-09-14</td><td>4</td><td>West</td><td>No</td><td>9.98</td><td>4.51</td><td>-0.02</td><td>66</td><td>Other</td></tr>
+<tr><td>9</td><td>O100008</td><td>C15734</td><td>P202751</td><td>Fashion</td><td>6.61</td><td>0.05</td><td>1</td><td>Debit Card</td><td>2023-10-23</td><td>6</td><td>West</td><td>No</td><td>6.28</td><td>3.43</td><td>-1.23</td><td>37</td><td>Female</td></tr>
+<tr><td>10</td><td>O100009</td><td>C16265</td><td>P207782</td><td>Grocery</td><td>10.91</td><td>0.00</td><td>1</td><td>Credit Card</td><td>2023-10-31</td><td>6</td><td>South</td><td>No</td><td>10.91</td><td>2.76</td><td>-1.89</td><td>56</td><td>Male</td></tr>
+        </table>
+        </div>
+
+        <h2>Power Query and RFM segmentation</h2>
+        <p>RFM stands for three simple measures of each customer:</p>
+        <ul>
+          <li><strong>Recency:</strong> how many days since their last order.</li>
+          <li><strong>Frequency:</strong> how many orders they placed.</li>
+          <li><strong>Monetary:</strong> how much money they spent.</li>
+        </ul>
+        <p>I did these steps in Power Query, so the model updates when the data is refreshed.</p>
+
+        <h3>1. Set the parameters</h3>
+        <p>I made two parameters, so the dates and targets are not typed into each formula. The reference date is used to measure recency. The delivery standard is used to flag late orders.</p>
+<pre><code>reference_date = #date(2025, 10, 1)
+delivery_time_standard = 5</code></pre>
+
+        <h3>2. Build the RFM base</h3>
+        <p>First, I removed returned orders, so they do not count as sales. I also added a column with the number of days between each order and the reference date.</p>
+        <p>Then I used Group By in Power Query to make one row for each customer.</p>
+        <a href="images/rfm-base.png" target="_blank"><img src="images/rfm-base.png" alt="Power Query Group By window grouping by customer_id to get recency, frequency, monetary, max spend, total profit margin and average discount"></a>
+        <p class="caption">Grouping the orders by customer in Power Query.</p>
+
+        <h3>3. Find the cutoff points</h3>
+        <p>Each measure is split at the 20th, 40th, 60th and 80th percentiles. These four points are typed in a small Excel table, so they can be changed without editing the code.</p>
+<pre><code>P = Table.Column(Percentile_Points, "percentile"),
+
+Cutoffs = Table.FromRows(
+    List.Transform(P, each {
+        _,
+        List.Percentile(Src[recency],   _),
+        List.Percentile(Src[frequency], _),
+        List.Percentile(Src[monetary],  _)
+    }),
+    {"percentile", "r_cutoff", "f_cutoff", "m_cutoff"}
+)</code></pre>
+        <div class="table-scroll">
+        <table>
+          <tr><th>Percentile</th><th>Recency (days)</th><th>Frequency (orders)</th><th>Monetary ($)</th></tr>
+          <tr><td>20%</td><td>57</td><td>2</td><td>151.64</td></tr>
+          <tr><td>40%</td><td>107</td><td>3</td><td>328.56</td></tr>
+          <tr><td>60%</td><td>178</td><td>4</td><td>601.52</td></tr>
+          <tr><td>80%</td><td>298</td><td>6</td><td>1,062.81</td></tr>
+        </table>
+        </div>
+
+        <h3>4. Score each customer from 1 to 5</h3>
+        <p>For recency, fewer days is better, so the most recent buyers get a 5. Frequency and monetary work the other way, so higher values get a higher score.</p>
+<pre><code>// recency: lower is better
+each if [recency] = null then null
+     else if [recency] &lt;= R20 then 5
+     else if [recency] &lt;= R40 then 4
+     else if [recency] &lt;= R60 then 3
+     else if [recency] &lt;= R80 then 2
+     else 1
+
+// frequency: higher is better
+each if [frequency] = null then null
+     else if [frequency] &gt;= F80 then 5
+     else if [frequency] &gt;= F60 then 4
+     else if [frequency] &gt;= F40 then 3
+     else if [frequency] &gt;= F20 then 2
+     else 1
+
+// monetary: higher is better
+each if [monetary] = null then null
+     else if [monetary] &gt;= M80 then 5
+     else if [monetary] &gt;= M60 then 4
+     else if [monetary] &gt;= M40 then 3
+     else if [monetary] &gt;= M20 then 2
+     else 1</code></pre>
+
+        <h3>5. Assign the segments</h3>
+        <p>The three scores decide the segment. The order of the rules matters, because each customer gets the first rule that fits.</p>
+
+        <p><strong>Segment rules</strong> (r = recency score, f = frequency score, m = monetary score, each from 1 to 5)</p>
+        <div class="table-scroll">
+        <table class="wrap">
+          <tr><th>Segment</th><th>Rule</th></tr>
+          <tr><td>Returns only</td><td>No non-returned orders (scores are null)</td></tr>
+          <tr><td>Champions</td><td>r &gt;= 4, f &gt;= 4, m &gt;= 4</td></tr>
+          <tr><td>Previously loyal</td><td>r = 1, f &gt;= 4, m &gt;= 4</td></tr>
+          <tr><td>At risk</td><td>r &lt;= 2, f &gt;= 3, m &gt;= 3</td></tr>
+          <tr><td>New</td><td>r &gt;= 4, f &lt;= 2</td></tr>
+          <tr><td>Active</td><td>r &gt;= 3</td></tr>
+          <tr><td>Lost</td><td>Everyone else</td></tr>
+        </table>
+        </div>
+
+<pre><code>#"Add Segment" = Table.AddColumn(#"Inserted RFM Code", "segment", each
+    if [recency_score] = null or [frequency_score] = null
+        or [monetary_score] = null then "Returns only"
+    else if [recency_score] &gt;= 4 and [frequency_score] &gt;= 4
+        and [monetary_score] &gt;= 4 then "Champions"
+    else if [recency_score] = 1 and [frequency_score] &gt;= 4
+        and [monetary_score] &gt;= 4 then "Previously loyal"
+    else if [recency_score] &lt;= 2 and [frequency_score] &gt;= 3
+        and [monetary_score] &gt;= 3 then "At risk"
+    else if [recency_score] &gt;= 4 and [frequency_score] &lt;= 2 then "New"
+    else if [recency_score] &gt;= 3 then "Active"
+    else "Lost")</code></pre>
+
+        <div class="table-scroll">
+        <table class="wrap">
+          <tr><th>Segment</th><th>Who they are</th><th>Customers</th></tr>
+          <tr><td>Champions</td><td>Bought recently, buy often and spend a lot</td><td>1,369</td></tr>
+          <tr><td>Active</td><td>Fairly recent buyers not in another group</td><td>3,029</td></tr>
+          <tr><td>At risk</td><td>Used to buy well but have not ordered lately</td><td>1,088</td></tr>
+          <tr><td>Lost</td><td>Old orders and low activity</td><td>1,875</td></tr>
+          <tr><td>Previously loyal</td><td>Were frequent, high spenders but are the least recent</td><td>182</td></tr>
+          <tr><td>New</td><td>Bought recently but only a few times</td><td>334</td></tr>
+          <tr><td>Returns only</td><td>All of their orders were returned</td><td>26</td></tr>
+        </table>
+        </div>
+
+        <h3>6. Add the segments back to the orders</h3>
+        <p>Last, I used Merge Queries to join each customer's segment to the order table. I matched the two tables on <code>customer_id</code> with a left outer join, so every order is kept.</p>
+        <a href="images/rfm-merge.png" target="_blank"><img src="images/rfm-merge.png" alt="Power Query Merge window joining Orders_Segmented to RFM Model on customer_id with a left outer join"></a>
+        <p class="caption">Merging the RFM model into the orders table.</p>
+
+        <h2>Columns added to enrich the analysis</h2>
+        <p>I added these columns to the order table so the dashboard could answer more questions. I also changed <code>returned</code> from Yes/No to 1/0, which makes return rates easier to calculate.</p>
+        <div class="table-scroll">
+        <table class="wrap">
+          <tr><th>Column</th><th>What it shows</th><th>Used for</th></tr>
+          <tr><td>on_time</td><td>1 if delivered within 5 days, otherwise 0</td><td>Delivery performance</td></tr>
+          <tr><td>net_revenue</td><td>Order total, or 0 if the order was returned</td><td>Revenue without returns</td></tr>
+          <tr><td>net_profit_margin</td><td>Order profit, or 0 if the order was returned</td><td>Profit without returns</td></tr>
+          <tr><td>first_order_date</td><td>Date of the customer's first order</td><td>Finding new customers</td></tr>
+          <tr><td>recency_score</td><td>Score from 1 to 5 for how recently they ordered</td><td>Segmentation</td></tr>
+          <tr><td>frequency_score</td><td>Score from 1 to 5 for how often they order</td><td>Segmentation</td></tr>
+          <tr><td>monetary_score</td><td>Score from 1 to 5 for how much they spend</td><td>Segmentation</td></tr>
+          <tr><td>rfm_score</td><td>The three scores added together</td><td>Comparing customers</td></tr>
+          <tr><td>rfm_code</td><td>The three scores side by side, such as 544</td><td>Seeing each score at a glance</td></tr>
+          <tr><td>segment</td><td>The customer's group, such as Champions or Lost</td><td>Segment overview</td></tr>
+          <tr><td>customer_type</td><td>New on their first order date, otherwise Returning</td><td>New vs returning chart</td></tr>
+          <tr><td>discount_band</td><td>The discount as a label, such as 05% or 15%</td><td>Discount charts</td></tr>
+        </table>
+        </div>
+
+        <h2>Download the Excel file</h2>
+        <p>You can download the full workbook to see the data, the Power Query steps, the RFM model and the dashboard. The slicers and queries work best in the Excel desktop app.</p>
+        <p><a class="download-button" href="RavenMart-RFM-Dashboard.xlsx" download>Download Excel file (13.7 MB)</a></p>
+
+        
+      </div>
+    </article>
+  </main>
+
+</body>
+<script src="js/slider.js"></script>
+</html>
