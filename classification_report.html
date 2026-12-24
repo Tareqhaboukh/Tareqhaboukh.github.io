@@ -19,7 +19,7 @@
     .hero {
       position: relative;
       height: 400px;
-      background-image: url('images/rfm-hero.jpg');
+      background-image: url('images/heros/rfm-hero.jpg');
       background-size: cover;
       background-position: center;
       display: flex;
@@ -192,6 +192,19 @@
 
     /* NOTEBOOK OUTPUT */
     .article-body pre.output { background: white; border-left: 3px solid #ccc; margin-top: -6px; }
+
+    /* BACK ARROW AND BACK TO TOP */
+    .back-bar { position: relative; height: 0; z-index: 3; }
+    .back-arrow { position: absolute; top: 12px; left: max(2px, calc(50% - 730px)); white-space: nowrap; font-size: 15px; color: #222; text-decoration: none; }
+    @media (max-width: 1500px) { .back-arrow span { display: none; } }
+    .back-arrow span:first-child { font-size: 24px; line-height: 1; }
+    .back-arrow span:last-child { font-size: 13px; }
+    .back-arrow:hover { color: #217346; }
+
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 44px; height: 44px; border: none; border-radius: 50%; background: #222; color: white; font-size: 20px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+    .back-to-top.show { opacity: 0.85; visibility: visible; }
+    .back-to-top { right: max(12px, calc(50% - 660px)); }
+    @media (max-width: 768px) { .back-to-top { right: 12px; bottom: 110px; } }
   </style>
 </head>
 <body>
@@ -222,6 +235,10 @@
     </div>
   </header>
 
+  <nav class="back-bar">
+    <a class="back-arrow" href="index.html">&larr; <span>Back to portfolio</span></a>
+  </nav>
+
   <main class="article-wrapper">
     <article class="article-container">
       <div class="article-body">
@@ -229,7 +246,7 @@
         <h2>Project description</h2>
         <p>This project uses the UCI Heart Disease dataset, which has records for 303 patients. The goal is to build a model that predicts whether a patient has heart disease.</p>
         <p>Python is used to explore and prepare the data, select the most useful features and compare five models: logistic regression, naive Bayes, SVM, random forest and a neural network. Logistic regression was chosen as the final model, with 85% cross-validation accuracy and 87% test accuracy.</p>
-        <p><a href="classification-report.pdf" target="_blank" rel="noopener noreferrer">Read the IEEE format report (PDF)</a></p>        
+        <p><a href="files/classification-report.pdf" target="_blank" rel="noopener noreferrer">Read the IEEE format report (PDF)</a></p>        
         
         <h2>Notebook</h2>
 
@@ -1862,11 +1879,22 @@ Features used (14): [&#x27;age&#x27;, &#x27;trestbps&#x27;, &#x27;chol&#x27;, &#
 
         <h2>Download the notebook</h2>
         <p>You can download the full notebook to see all the code and results.</p>
-        <p><a class="download-button" href="classification_report.ipynb" download>Download notebook</a></p>
+        <p><a class="download-button" href="files/classification_report.ipynb" download>Download notebook</a></p>
 
       </div>
     </article>
   </main>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">&#8593;</button>
+  <script>
+    const topButton = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      topButton.classList.toggle('show', window.scrollY > 300);
+    });
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
 
 </body>
 

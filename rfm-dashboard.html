@@ -19,7 +19,7 @@
     .hero {
       position: relative;
       height: 400px;
-      background-image: url('images/rfm-hero.jpg');
+      background-image: url('images/heros/rfm-hero.jpg');
       background-size: cover;
       background-position: center;
       display: flex;
@@ -189,6 +189,19 @@
     /* CODE */
     .article-body pre { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 14px 16px; overflow-x: auto; font-size: 9.5pt; line-height: 1.55; text-align: left; }
     code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; }
+
+    /* BACK ARROW AND BACK TO TOP */
+    .back-bar { position: relative; height: 0; z-index: 3; }
+    .back-arrow { position: absolute; top: 12px; left: max(2px, calc(50% - 730px)); white-space: nowrap; font-size: 15px; color: #222; text-decoration: none; }
+    @media (max-width: 1500px) { .back-arrow span { display: none; } }
+    .back-arrow span:first-child { font-size: 24px; line-height: 1; }
+    .back-arrow span:last-child { font-size: 13px; }
+    .back-arrow:hover { color: #217346; }
+
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 44px; height: 44px; border: none; border-radius: 50%; background: #222; color: white; font-size: 20px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+    .back-to-top.show { opacity: 0.85; visibility: visible; }
+    .back-to-top { right: max(12px, calc(50% - 660px)); }
+    @media (max-width: 768px) { .back-to-top { right: 12px; bottom: 110px; } }
   </style>
 </head>
 <body>
@@ -219,6 +232,10 @@
     </div>
   </header>
 
+  <nav class="back-bar">
+    <a class="back-arrow" href="index.html">&larr; <span>Back to portfolio</span></a>
+  </nav>
+
   <main class="article-wrapper">
     <article class="article-container">
       <div class="article-body">
@@ -230,15 +247,15 @@
         <h2>The dashboard</h2>
 
         <h3>Segment overview</h3>
-        <a href="images/rfm-dashboard.png" target="_blank"><img src="images/rfm-dashboard-segments.png" alt="Executive summary, a heat map of the six customer segments and a chart of segment value against return rate"></a>
+        <a href="images/rfm_dashboard/rfm-dashboard.png" target="_blank"><img src="images/rfm_dashboard/rfm-dashboard-segments.png" alt="Executive summary, a heat map of the six customer segments and a chart of segment value against return rate"></a>
         <p class="caption">Executive summary, segment heat map, and revenue and profit share against return rate. Click any dashboard to see it full size.</p>
 
         <h3>Performance and risk</h3>
-        <a href="images/rfm-dashboard.png" target="_blank"><img src="images/rfm-dashboard-performance.png" alt="Charts of delivery time, on-time delivery by region, and return rate by category and payment method"></a>
+        <a href="images/rfm_dashboard/rfm-dashboard.png" target="_blank"><img src="images/rfm_dashboard/rfm-dashboard-performance.png" alt="Charts of delivery time, on-time delivery by region, and return rate by category and payment method"></a>
         <p class="caption">Delivery time, on-time delivery by region, and return rates by category and payment method.</p>
 
         <h3>Growth opportunities</h3>
-        <a href="images/rfm-dashboard.png" target="_blank"><img src="images/rfm-dashboard-growth.png" alt="Charts of new and returning customers by month and the effect of discounts on orders"></a>
+        <a href="images/rfm_dashboard/rfm-dashboard.png" target="_blank"><img src="images/rfm_dashboard/rfm-dashboard-growth.png" alt="Charts of new and returning customers by month and the effect of discounts on orders"></a>
         <p class="caption">New and returning customers by month, and how discounts relate to order value, quantity and returns.</p>
 
         <h3>Main findings</h3>
@@ -285,7 +302,7 @@ delivery_time_standard = 5</code></pre>
         <h3>2. Build the RFM base</h3>
         <p>First, I removed returned orders, so they do not count as sales. I also added a column with the number of days between each order and the reference date.</p>
         <p>Then I used Group By in Power Query to make one row for each customer.</p>
-        <a href="images/rfm-base.png" target="_blank"><img src="images/rfm-base.png" alt="Power Query Group By window grouping by customer_id to get recency, frequency, monetary, max spend, total profit margin and average discount"></a>
+        <a href="images/rfm_dashboard/rfm-base.png" target="_blank"><img src="images/rfm_dashboard/rfm-base.png" alt="Power Query Group By window grouping by customer_id to get recency, frequency, monetary, max spend, total profit margin and average discount"></a>
         <p class="caption">Grouping the orders by customer in Power Query.</p>
 
         <h3>3. Find the cutoff points</h3>
@@ -382,7 +399,7 @@ each if [monetary] = null then null
 
         <h3>6. Add the segments back to the orders</h3>
         <p>Last, I used Merge Queries to join each customer's segment to the order table. I matched the two tables on <code>customer_id</code> with a left outer join, so every order is kept.</p>
-        <a href="images/rfm-merge.png" target="_blank"><img src="images/rfm-merge.png" alt="Power Query Merge window joining Orders_Segmented to RFM Model on customer_id with a left outer join"></a>
+        <a href="images/rfm_dashboard/rfm-merge.png" target="_blank"><img src="images/rfm_dashboard/rfm-merge.png" alt="Power Query Merge window joining Orders_Segmented to RFM Model on customer_id with a left outer join"></a>
         <p class="caption">Merging the RFM model into the orders table.</p>
 
         <h2>Columns added to enrich the analysis</h2>
@@ -407,12 +424,23 @@ each if [monetary] = null then null
 
         <h2>Download the Excel file</h2>
         <p>You can download the full workbook to see the data, the Power Query steps, the RFM model and the dashboard. The slicers and queries work best in the Excel desktop app.</p>
-        <p><a class="download-button" href="RavenMart-RFM-Dashboard.xlsx" download>Download Excel file (13.7 MB)</a></p>
+        <p><a class="download-button" href="files/RavenMart-RFM-Dashboard.xlsx" download>Download Excel file (13.7 MB)</a></p>
 
         
       </div>
     </article>
   </main>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">&#8593;</button>
+  <script>
+    const topButton = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      topButton.classList.toggle('show', window.scrollY > 300);
+    });
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
 
 </body>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7e718e7fbddb4cd3a633c2df3606669f"}'></script>

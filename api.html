@@ -1,45 +1,285 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project One - API Documentation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Project One: API Documentation</title>
+
+  <meta name="author" content="Tareq Haboukh">
+
+  <meta name="description" content="API documentation for Project One, a Flask web application deployed on Render.">
+
   <style>
     body {
+      margin: 0;
       font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #222;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      position: relative;
+      height: 400px;
+      background-color: #3b4a5a;
+      background-image: url('images/heros/api.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-content {
+      position: relative;
       max-width: 1200px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #333;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 40px;
+      color: white;
     }
-    h1, h2, h3, h4 {
-      margin-top: 2em;
+
+    .hero-meta {
+      font-size: 14px;
+      margin-bottom: 20px;
+      opacity: 0.9;
     }
-    pre {
-      background-color: #f4f4f4;
-      padding: 1em;
-      border-radius: 6px;
-      overflow-x: auto;
-      border: 1px solid #ddd;
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 300;
+      margin: 0 0 24px 0;
+      line-height: 1.1;
     }
-    code {
-      font-family: Menlo, Consolas, monospace;
-      font-size: 0.9em;
-      color: #2d2d2d;
+
+    .hero-author {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: rgba(255,255,255,0.9);
     }
-    a {
-      color: #007acc;
-      text-decoration: none;
+
+    .hero-date {
+    font-size: 18px;
+    font-weight: bold;
     }
-    a:hover {
-      text-decoration: underline;
+
+    .photo-credit {
+    position: absolute;
+    right: 20px;
+
+    z-index: 2;
+    font-size: 8pt;
+    color: rgba(255,255,255,0.45);
+    font-weight: 400;
     }
+
+    .photo-credit a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    }
+
+    .photo-credit a:hover {
+    text-decoration: underline;
+    }
+
+    /* ARTICLE CONTAINER */
+
+    .article-wrapper {
+      max-width: 1200px;
+      margin: -60px auto 60px auto;
+      position: relative;
+      z-index: 2;
+      padding: 0 30px;
+    }
+
+    .article-container {
+      background: white;
+      padding: 0.9in;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    /* ARTICLE BODY */
+
+    .article-body {
+      font-size: 12pt;
+      line-height: 2;
+      text-align: justify;
+    }
+
+    .article-body h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 12px;
+      margin-bottom: 12pt;
+}
+
+    .article-body p {
+      margin-bottom: 12pt;
+    }
+
+    /* APA REFERENCES */
+
+    .references p {
+      padding-left: 0.5in;
+      text-indent: -0.5in;
+    }
+
+    /* IMAGE */
+
+    .article-body img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 30px 0;
+      display: block;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+
+      .hero {
+        height: 340px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .article-container {
+        padding: 35px;
+      }
+
+      .article-wrapper {
+        margin-top: -50px;
+      }
+    }
+    /* =========================
+   TABLE STYLING
+   ========================= */
+
+.article-body table {
+  text-align: left;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 36px 0;
+  font-size: 11.5pt;
+  line-height: 1.6;
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.article-body th,
+.article-body td {
+  text-align: left;
+  border: 1px solid #e1e1e1;
+  padding: 12px 14px;
+  vertical-align: center;
+}
+
+.article-body th {
+  background-color: #f5f6f8;
+  font-weight: 600;
+  text-align: left;
+  font-size: 11.5pt;
+}
+
+.article-body tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.article-body tr:hover {
+  background-color: #f1f4f8;
+}
+
+/* Slightly improve table section spacing inside article */
+.article-body h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-size: 12pt;
+  font-weight: bold;
+}
+
+/* Optional: make long text wrap nicely in tables */
+.article-body td {
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+/* Optional: subtle shadow for better separation from page background */
+.article-body table {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+  /* BACK ARROW AND BACK TO TOP */
+  .back-bar { position: relative; height: 0; z-index: 3; }
+  .back-arrow { position: absolute; top: 12px; left: max(2px, calc(50% - 730px)); white-space: nowrap; font-size: 15px; color: #222; text-decoration: none; }
+  @media (max-width: 1500px) { .back-arrow span { display: none; } }
+  .back-arrow span:first-child { font-size: 24px; line-height: 1; }
+  .back-arrow span:last-child { font-size: 13px; }
+  .back-arrow:hover { color: #217346; }
+
+  .back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 44px; height: 44px; border: none; border-radius: 50%; background: #222; color: white; font-size: 20px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+  .back-to-top.show { opacity: 0.85; visibility: visible; }
+  .back-to-top { right: max(12px, calc(50% - 660px)); }
+  @media (max-width: 768px) { .back-to-top { right: 12px; bottom: 110px; } }
+
+  /* CODE AND SCREENSHOTS */
+  .article-body pre { text-align: left; line-height: 1.6; background: #f5f6f8; border: 1px solid #ddd; border-radius: 6px; padding: 1em; margin: 16px 0 24px 0; overflow-x: auto; }
+  .article-body code { font-family: Menlo, Consolas, monospace; font-size: 10.5pt; }
+  .article-body img.screenshot { border: 1px solid #ccc; box-sizing: border-box; }
+  .article-body a { overflow-wrap: anywhere; }
+
   </style>
 </head>
+
 <body>
 
-  <h1>Project One: API Documentation</h1>
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-meta">
+        Flask • REST API
+      </div>
+
+      <h1>Project One: API Documentation</h1>
+
+      <div class="hero-author">
+        Tareq Haboukh
+      </div>
+
+      <div class="photo-credit">
+        Photo by
+        <a href="https://unsplash.com/@jonakoh" target="_blank">jonakoh _</a>
+        on
+        <a href="https://unsplash.com/photos/abstract-blue-waves-of-glowing-particles-qY-XlCf9Zs4" target="_blank">Unsplash</a>
+      </div>
+
+    </div>
+
+  </header>
+
+  <nav class="back-bar">
+    <a class="back-arrow" href="index.html">&larr; <span>Back to portfolio</span></a>
+  </nav>
+
+  <main class="article-wrapper">
+
+    <article class="article-container">
+
+      <div class="article-body">
+
   <p>
     This is a Flask-based web application I developed and deployed using Render.
     It demonstrates my ability to build and host a Python web app with dynamic functionality and API endpoints.
@@ -47,9 +287,9 @@
     <a href="https://github.com/Tareqhaboukh/project_one" target="_blank" rel="noopener">project_one repository on GitHub</a>.
   </p>
 
-  <h3>API Documentation</h3>
+  <h2>API Documentation</h2>
 
-  <h4>1. Get a User by ID</h4>
+  <h3>1. Get a User by ID</h3>
   <p><strong>Route:</strong></p>
   <pre><code>GET /api/v1/users/&lt;int:id&gt;</code></pre>
 
@@ -80,7 +320,7 @@ Content:
 }
 </code></pre>
 
-  <h4>2. Get All Users</h4>
+  <h3>2. Get All Users</h3>
   <p><strong>Route:</strong></p>
   <pre><code>GET /api/v1/users/</code></pre>
 
@@ -109,6 +349,23 @@ Content:
   }
 ]
 </code></pre>
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">&#8593;</button>
+  <script>
+    const topButton = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      topButton.classList.toggle('show', window.scrollY > 300);
+    });
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
 
 </body>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7e718e7fbddb4cd3a633c2df3606669f"}'></script>

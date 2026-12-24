@@ -1,79 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Power BI Weather Pipeline</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Power BI: Weather Data Pipeline</title>
+
+  <meta name="author" content="Tareq Haboukh">
+
+  <meta name="description" content="Power Query (M) pipeline in Power BI that pulls, cleans and organizes historical weather data from Environment Canada.">
+
   <style>
     body {
+      margin: 0;
       font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      color: #222;
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      position: relative;
+      height: 400px;
+      background-color: #3b4a5a;
+      background-image: url('images/heros/weather-station.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-content {
+      position: relative;
       max-width: 1200px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #333;
-    }
-    h1, h2, h3 {
-      text-align: center;
-      margin-bottom: 1em;
-    }
-    h3 {
-      text-align: left;
-      margin-top: 2em;
-    }
-    pre {
-      background-color: #f4f4f4;
-      padding: 1em;
-      border-radius: 6px;
-      overflow-x: auto;
-      border: 1px solid #ddd;
-      max-width: 900px;
+      margin: 0 auto;
       width: 100%;
-      box-sizing: border-box;
-      margin: 1em auto;
+      padding: 0 40px;
+      color: white;
     }
-    code {
-      font-family: Menlo, Consolas, monospace;
-      font-size: 0.9em;
-      color: #2d2d2d;
+
+    .hero-meta {
+      font-size: 14px;
+      margin-bottom: 20px;
+      opacity: 0.9;
     }
-    a {
-      color: #007acc;
-      text-decoration: none;
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 300;
+      margin: 0 0 24px 0;
+      line-height: 1.1;
     }
-    a:hover {
-      text-decoration: underline;
+
+    .hero-author {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: rgba(255,255,255,0.9);
     }
-    .screenshot {
-      display: block;
-      margin: 1em 0;
-      border: 1px dashed #aaa;
-      padding: 10px;
-      text-align: center;
-      font-style: italic;
-      color: #666;
+
+    .hero-date {
+    font-size: 18px;
+    font-weight: bold;
     }
-    img.screenshot {
-      max-width: 900px;
+
+    .photo-credit {
+    position: absolute;
+    right: 20px;
+
+    z-index: 2;
+    font-size: 8pt;
+    color: rgba(255,255,255,0.45);
+    font-weight: 400;
+    }
+
+    .photo-credit a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    }
+
+    .photo-credit a:hover {
+    text-decoration: underline;
+    }
+
+    /* ARTICLE CONTAINER */
+
+    .article-wrapper {
+      max-width: 1200px;
+      margin: -60px auto 60px auto;
+      position: relative;
+      z-index: 2;
+      padding: 0 30px;
+    }
+
+    .article-container {
+      background: white;
+      padding: 0.9in;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    /* ARTICLE BODY */
+
+    .article-body {
+      font-size: 12pt;
+      line-height: 2;
+      text-align: justify;
+    }
+
+    .article-body h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 12px;
+      margin-bottom: 12pt;
+}
+
+    .article-body p {
+      margin-bottom: 12pt;
+    }
+
+    /* APA REFERENCES */
+
+    .references p {
+      padding-left: 0.5in;
+      text-indent: -0.5in;
+    }
+
+    /* IMAGE */
+
+    .article-body img {
       width: 100%;
+      max-width: 100%;
       height: auto;
+      margin: 30px 0;
       display: block;
-      margin: 1em auto;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
     }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+
+      .hero {
+        height: 340px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .article-container {
+        padding: 35px;
+      }
+
+      .article-wrapper {
+        margin-top: -50px;
+      }
+    }
+    /* =========================
+   TABLE STYLING
+   ========================= */
+
+.article-body table {
+  text-align: left;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 36px 0;
+  font-size: 11.5pt;
+  line-height: 1.6;
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.article-body th,
+.article-body td {
+  text-align: left;
+  border: 1px solid #e1e1e1;
+  padding: 12px 14px;
+  vertical-align: center;
+}
+
+.article-body th {
+  background-color: #f5f6f8;
+  font-weight: 600;
+  text-align: left;
+  font-size: 11.5pt;
+}
+
+.article-body tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.article-body tr:hover {
+  background-color: #f1f4f8;
+}
+
+/* Slightly improve table section spacing inside article */
+.article-body h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-size: 12pt;
+  font-weight: bold;
+}
+
+/* Optional: make long text wrap nicely in tables */
+.article-body td {
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+/* Optional: subtle shadow for better separation from page background */
+.article-body table {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+  /* BACK ARROW AND BACK TO TOP */
+  .back-bar { position: relative; height: 0; z-index: 3; }
+  .back-arrow { position: absolute; top: 12px; left: max(2px, calc(50% - 730px)); white-space: nowrap; font-size: 15px; color: #222; text-decoration: none; }
+  @media (max-width: 1500px) { .back-arrow span { display: none; } }
+  .back-arrow span:first-child { font-size: 24px; line-height: 1; }
+  .back-arrow span:last-child { font-size: 13px; }
+  .back-arrow:hover { color: #217346; }
+
+  .back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 44px; height: 44px; border: none; border-radius: 50%; background: #222; color: white; font-size: 20px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+  .back-to-top.show { opacity: 0.85; visibility: visible; }
+  .back-to-top { right: max(12px, calc(50% - 660px)); }
+  @media (max-width: 768px) { .back-to-top { right: 12px; bottom: 110px; } }
+
+  /* CODE AND SCREENSHOTS */
+  .article-body pre { text-align: left; line-height: 1.6; background: #f5f6f8; border: 1px solid #ddd; border-radius: 6px; padding: 1em; margin: 16px 0 24px 0; overflow-x: auto; }
+  .article-body code { font-family: Menlo, Consolas, monospace; font-size: 10.5pt; }
+  .article-body img.screenshot { border: 1px solid #ccc; box-sizing: border-box; }
+  .article-body a { overflow-wrap: anywhere; }
+
   </style>
 </head>
+
 <body>
-  <h1>Power BI: Weather Data Pipeline</h1>
+
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-meta">
+        Power BI • Weather Data
+      </div>
+
+      <h1>Power BI: Weather Data Pipeline</h1>
+
+      <div class="hero-author">
+        Tareq Haboukh
+      </div>
+
+      <div class="hero-date">
+        June 30, 2025
+      </div>
+
+      <div class="photo-credit">
+        Photo by
+        <a href="https://unsplash.com/@quebek" target="_blank">David Stroia</a>
+        on
+        <a href="https://unsplash.com/photos/two-radar-domes-on-towers-on-a-hill-HEQ_DiBaV5k" target="_blank">Unsplash</a>
+      </div>
+
+    </div>
+
+  </header>
+
+  <nav class="back-bar">
+    <a class="back-arrow" href="index.html">&larr; <span>Back to portfolio</span></a>
+  </nav>
+
+  <main class="article-wrapper">
+
+    <article class="article-container">
+
+      <div class="article-body">
+
   <p>This Power Query (M) script is used in Power BI to dynamically pull, clean, and organize historical weather data from Environment Canada’s open data portal.</p>
 
-  <h3>Source</h3>
+  <h2>Source</h2>
 
   <p><strong>Step 0: Define Parameters</strong><br>
   This step defines the base URL that points to the folder containing Ontario’s daily climate CSV files on the Environment Canada data portal.</p>
   <pre><code>BaseUrl = "https://dd.weather.gc.ca/climate/observations/daily/csv/ON/",</code></pre>
-  <img src="images/Step0.png" alt="Screenshot of Step 0 output" class="screenshot">
+  <img src="images/pipeline/Step0.png" alt="Screenshot of Step 0 output" class="screenshot">
   <p>
     <a href="https://dd.weather.gc.ca/climate/observations/daily/csv/ON/" target="_blank" rel="noopener">
       View Raw Dataset on weather.gc.ca
@@ -86,13 +304,13 @@
 ExtractedTable = Html.Table(Source, {{"Content", "BODY"}}),
 AllContent = Text.From(ExtractedTable[Content]{0}),
 FileLines = Text.Split(AllContent, "#(lf)"),</code></pre>
-  <img src="images/Step1.png" alt="Screenshot of Step 1 output" class="screenshot">
+  <img src="images/pipeline/Step1.png" alt="Screenshot of Step 1 output" class="screenshot">
 
   <p><strong>Step 2: Filter valid .csv climate files</strong><br>
   Filters out only the filenames that match the expected `climate_daily_*.csv` pattern, then trims them clean for use.</p>
   <pre><code>CsvFiles = List.Select(FileLines, each Text.Contains(_, "climate_daily_") and Text.Contains(_, ".csv")),
 TrimmedNames = List.Transform(CsvFiles, each Text.Trim(Text.BeforeDelimiter(_, ".csv") & ".csv"))</code></pre>
-  <img src="images/Step2.png" alt="Screenshot of Step 2 output" class="screenshot">
+  <img src="images/pipeline/Step2.png" alt="Screenshot of Step 2 output" class="screenshot">
 
   <p><strong>Step 3: Extract year and prepare structured data</strong><br>
   Parses each file name to extract the year from its components and builds a list of records with the file name, URL, and year.</p>
@@ -105,21 +323,21 @@ TrimmedNames = List.Transform(CsvFiles, each Text.Trim(Text.BeforeDelimiter(_, "
   in
       [FileName = _, FileUrl = BaseUrl & _, Year = Year]
 ),</code></pre>
-  <img src="images/Step3.png" alt="Screenshot of Step 3 output" class="screenshot">
+  <img src="images/pipeline/Step3.png" alt="Screenshot of Step 3 output" class="screenshot">
 
   <p><strong>Step 4 & Final Output of Source Step</strong><br>
   Convert the structured list of records into a Power BI table and complete the Source step by outputting the resulting table to the query chain.</p>
   <pre><code>ResultTable = Table.FromRecords(ParsedData)
 in
   ResultTable</code></pre>
-  <img src="images/Step4.png" alt="Screenshot of Step 4 output" class="screenshot">
+  <img src="images/pipeline/Step4.png" alt="Screenshot of Step 4 output" class="screenshot">
 
-  <h3>Filtered Rows</h3>
+  <h2>Filtered Rows</h2>
   <p>This step filters the dataset to include only records where <code>Year</code> is greater than or equal to 2025.</p>
   <pre><code>= Table.SelectRows(Source, each [Year] &gt;= 2025)</code></pre>
-  <img src="images/FilteredRows.png" alt="Screenshot of Step Filtered Rows output" class="screenshot">
+  <img src="images/pipeline/FilteredRows.png" alt="Screenshot of Step Filtered Rows output" class="screenshot">
 
-  <h3>Combined</h3>
+  <h2>Combined</h2>
   <p>This step loads the contents of each CSV file, promotes headers, and combines all of them into a single table.</p>
   <pre><code>= let
     AddCSVContent = Table.AddColumn(#"Filtered Rows", "CSVContent", each Csv.Document(
@@ -133,12 +351,29 @@ in
     Combined = Table.Combine(PromotedHeaders[CSVContent])
 in
     Combined</code></pre>
-  <img src="images/Combined.png" alt="Screenshot of Step Combined output" class="screenshot">
+  <img src="images/pipeline/Combined.png" alt="Screenshot of Step Combined output" class="screenshot">
 
-  <h3>End Results</h3>
+  <h2>End Results</h2>
   <p>The final result is a fully combined and cleaned dataset, ready for analysis and visualization in Power BI. All data has been filtered, loaded, and standardized across files to ensure consistency and accuracy.</p>
 
-  <img src="images/EndResults.png" alt="Final dataset in Power BI" class="screenshot">
+  <img src="images/pipeline/EndResults.png" alt="Final dataset in Power BI" class="screenshot">
+
+      </div>
+
+    </article>
+
+  </main>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">&#8593;</button>
+  <script>
+    const topButton = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      topButton.classList.toggle('show', window.scrollY > 300);
+    });
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
 
 </body>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7e718e7fbddb4cd3a633c2df3606669f"}'></script>

@@ -23,7 +23,7 @@
     .hero {
       position: relative;
       height: 400px;
-      background-image: url('images/InternationalBusiness.jpg');
+      background-image: url('images/heros/InternationalBusiness.jpg');
       background-size: cover;
       background-position: center;
       display: flex;
@@ -161,6 +161,19 @@
         margin-top: -50px;
       }
     }
+
+    /* BACK ARROW AND BACK TO TOP */
+    .back-bar { position: relative; height: 0; z-index: 3; }
+    .back-arrow { position: absolute; top: 12px; left: max(2px, calc(50% - 730px)); white-space: nowrap; font-size: 15px; color: #222; text-decoration: none; }
+    @media (max-width: 1500px) { .back-arrow span { display: none; } }
+    .back-arrow span:first-child { font-size: 24px; line-height: 1; }
+    .back-arrow span:last-child { font-size: 13px; }
+    .back-arrow:hover { color: #217346; }
+
+    .back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 44px; height: 44px; border: none; border-radius: 50%; background: #222; color: white; font-size: 20px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+    .back-to-top.show { opacity: 0.85; visibility: visible; }
+    .back-to-top { right: max(12px, calc(50% - 660px)); }
+    @media (max-width: 768px) { .back-to-top { right: 12px; bottom: 110px; } }
   </style>
 </head>
 
@@ -199,6 +212,10 @@
 
   </header>
 
+  <nav class="back-bar">
+    <a class="back-arrow" href="index.html">&larr; <span>Back to portfolio</span></a>
+  </nav>
+
   <main class="article-wrapper">
 
     <article class="article-container">
@@ -206,7 +223,7 @@
       <div class="article-body">
 
         <h2>Concept Map</h2>
-        <img src="images/ConceptMap.png" alt="Concept Map of Graco's Foreign Expansion Plan">
+        <img src="images/cards/ConceptMap.png" alt="Concept Map of Graco's Foreign Expansion Plan">
 
         <h2>Executive summary</h2>
 
@@ -350,6 +367,17 @@
     </article>
 
   </main>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">&#8593;</button>
+  <script>
+    const topButton = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      topButton.classList.toggle('show', window.scrollY > 300);
+    });
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
 
 </body>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7e718e7fbddb4cd3a633c2df3606669f"}'></script>

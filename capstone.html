@@ -1,72 +1,302 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Capstone Project | Tareq Haboukh</title>
+
+  <meta name="author" content="Tareq Haboukh">
 
   <meta name="description" content="Capstone Project: Business Analytics Consulting - Canadian Cell Phone Plan Analysis.">
   <meta name="keywords" content="Tareq Haboukh, Capstone Project, Business Analytics, Seneca College, PDF, Presentation, Thesis">
-  <meta name="author" content="Tareq Haboukh">
 
   <style>
     body {
+      margin: 0;
       font-family: Arial, sans-serif;
-      max-width: 1200px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      color: #333;
-      background-color: #fcfcfc;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    h1, h2 {
-      /* text-align: center; */
-    }
-    p {
-      margin-bottom: 20px;
-    }
-    ul {
-      /* margin-left: 20px; */
-      margin-bottom: 40px;
-    }
-    iframe {
-      width: 100%;
-      height: 600px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      margin-bottom: 40px;
-    }
-    a.back-link {
-      display: inline-block;
-      margin-bottom: 20px;
-      text-decoration: none;
-      color: #007acc;
-      font-weight: bold;
+      background-color: #f2f2f2;
+      color: #222;
     }
 
-    /* Tablet & Mobile Adjustments */
+    /* HERO SECTION */
+
+    .hero {
+      position: relative;
+      height: 400px;
+      background-color: #3b4a5a;
+      background-image: url('images/heros/Capstone.jpg');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 40px;
+      color: white;
+    }
+
+    .hero-meta {
+      font-size: 14px;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 300;
+      margin: 0 0 24px 0;
+      line-height: 1.1;
+    }
+
+    .hero-author {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: rgba(255,255,255,0.9);
+    }
+
+    .hero-date {
+    font-size: 18px;
+    font-weight: bold;
+    }
+
+    .photo-credit {
+    position: absolute;
+    right: 20px;
+
+    z-index: 2;
+    font-size: 8pt;
+    color: rgba(255,255,255,0.45);
+    font-weight: 400;
+    }
+
+    .photo-credit a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    }
+
+    .photo-credit a:hover {
+    text-decoration: underline;
+    }
+
+    /* ARTICLE CONTAINER */
+
+    .article-wrapper {
+      max-width: 1200px;
+      margin: -60px auto 60px auto;
+      position: relative;
+      z-index: 2;
+      padding: 0 30px;
+    }
+
+    .article-container {
+      background: white;
+      padding: 0.9in;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    }
+
+    /* ARTICLE BODY */
+
+    .article-body {
+      font-size: 12pt;
+      line-height: 2;
+      text-align: justify;
+    }
+
+    .article-body h2 {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 12px;
+      margin-bottom: 12pt;
+}
+
+    .article-body p {
+      margin-bottom: 12pt;
+    }
+
+    /* APA REFERENCES */
+
+    .references p {
+      padding-left: 0.5in;
+      text-indent: -0.5in;
+    }
+
+    /* IMAGE */
+
+    .article-body img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      margin: 30px 0;
+      display: block;
+    }
+
+    /* MOBILE */
+
     @media (max-width: 768px) {
-      iframe {
-        height: 500px;
+
+      .hero {
+        height: 340px;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .article-container {
+        padding: 35px;
+      }
+
+      .article-wrapper {
+        margin-top: -50px;
       }
     }
-    @media (max-width: 480px) {
-      iframe {
-        height: 400px;
-      }
-    }
+    /* =========================
+   TABLE STYLING
+   ========================= */
+
+.article-body table {
+  text-align: left;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0 36px 0;
+  font-size: 11.5pt;
+  line-height: 1.6;
+  background: white;
+  border: 1px solid #ddd;
+}
+
+.article-body th,
+.article-body td {
+  text-align: left;
+  border: 1px solid #e1e1e1;
+  padding: 12px 14px;
+  vertical-align: center;
+}
+
+.article-body th {
+  background-color: #f5f6f8;
+  font-weight: 600;
+  text-align: left;
+  font-size: 11.5pt;
+}
+
+.article-body tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+.article-body tr:hover {
+  background-color: #f1f4f8;
+}
+
+/* Slightly improve table section spacing inside article */
+.article-body h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-size: 12pt;
+  font-weight: bold;
+}
+
+/* Optional: make long text wrap nicely in tables */
+.article-body td {
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+/* Optional: subtle shadow for better separation from page background */
+.article-body table {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+  /* BACK ARROW AND BACK TO TOP */
+  .back-bar { position: relative; height: 0; z-index: 3; }
+  .back-arrow { position: absolute; top: 12px; left: max(2px, calc(50% - 730px)); white-space: nowrap; font-size: 15px; color: #222; text-decoration: none; }
+  @media (max-width: 1500px) { .back-arrow span { display: none; } }
+  .back-arrow span:first-child { font-size: 24px; line-height: 1; }
+  .back-arrow span:last-child { font-size: 13px; }
+  .back-arrow:hover { color: #217346; }
+
+  .back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 10; width: 44px; height: 44px; border: none; border-radius: 50%; background: #222; color: white; font-size: 20px; cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s; }
+  .back-to-top.show { opacity: 0.85; visibility: visible; }
+  .back-to-top { right: max(12px, calc(50% - 660px)); }
+  @media (max-width: 768px) { .back-to-top { right: 12px; bottom: 110px; } }
+
+  /* CODE AND SCREENSHOTS */
+  .article-body pre { text-align: left; line-height: 1.6; background: #f5f6f8; border: 1px solid #ddd; border-radius: 6px; padding: 1em; margin: 16px 0 24px 0; overflow-x: auto; }
+  .article-body code { font-family: Menlo, Consolas, monospace; font-size: 10.5pt; }
+  .article-body img.screenshot { border: 1px solid #ccc; box-sizing: border-box; }
+  .article-body a { overflow-wrap: anywhere; }
+
+    .article-body iframe { width: 100%; height: 600px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 24px; }
+  @media (max-width: 768px) { .article-body iframe { height: 500px; } }
+  @media (max-width: 480px) { .article-body iframe { height: 400px; } }
+  .deck-frame { aspect-ratio: 16 / 9; background: #222; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+  .article-body .deck-img { width: 100%; height: 100%; margin: 0; object-fit: contain; }
+  .deck-empty { display: none; color: white; text-align: center; padding: 20px; }
+  .deck-controls { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 8px; }
+  .deck-controls button { width: 88px; height: 30px; border: 1px solid #217346; border-radius: 2px; background: #217346; color: white; font-size: 20px; cursor: pointer; transition: background-color 0.2s; }
+  .deck-controls button:hover:not(:disabled) { background: #185c37; border-color: #185c37; }
+  .deck-controls button:disabled { background: white; color: #9aa0a6; border-color: #ddd; cursor: default; }
+  .slides-link { text-align: right; margin-top: 0; }
   </style>
 </head>
+
 <body>
 
-  <header>
-    <h1>Business Analytics Consulting Capstone Project</h1>
-    <p><strong>Canadian Cell Phone Plan Analysis</strong></p>
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <div class="hero-meta">
+        Canadian Cell Phone Plan Analysis
+      </div>
+
+      <h1>Business Analytics Consulting Capstone Project</h1>
+
+      <div class="hero-author">
+        Tareq Haboukh
+      </div>
+
+      <div class="hero-date">
+        April 7, 2022
+      </div>
+
+      <div class="photo-credit">
+        Photo by
+        <a href="https://unsplash.com/@devarrowsmith" target="_blank">David Arrowsmith</a>
+        on
+        <a href="https://unsplash.com/photos/a-tower-with-several-cell-phones-on-top-of-it-SsAFdirwkXc" target="_blank">Unsplash</a>
+      </div>
+
+    </div>
+
+    </div>
+
   </header>
+
+  <nav class="back-bar">
+    <a class="back-arrow" href="index.html">&larr; <span>Back to portfolio</span></a>
+  </nav>
+
+  <main class="article-wrapper">
+
+    <article class="article-container">
+
+      <div class="article-body">
 
   <section>
     <p>
@@ -87,15 +317,105 @@
 
   <section>
     <h2>Presentation</h2>
-    <iframe src="Capstone_Presentation.pdf" title="Capstone Presentation PDF"></iframe>
+    <div class="deck" tabindex="0" aria-label="Capstone presentation slides">
+      <div class="deck-frame">
+        <img class="deck-img" alt="">
+        <p class="deck-empty">Slides are not available. Please use the PDF link below.</p>
+      </div>
+      <div class="deck-controls">
+        <button type="button" class="deck-prev" aria-label="Previous slide">&larr;</button>
+        <span class="deck-count" aria-live="polite"></span>
+        <button type="button" class="deck-next" aria-label="Next slide">&rarr;</button>
+      </div>
+    </div>
+    <p class="slides-link"><a href="files/Capstone_Presentation.pdf" target="_blank" rel="noopener">Open the slides as a PDF</a></p>
   </section>
 
   <section>
     <h2>Full Report</h2>
-    <iframe src="Business_Analytics_Consulting_Capstone_Project.pdf" title="Capstone Report PDF"></iframe>
+    <iframe src="files/Business_Analytics_Consulting_Capstone_Project.pdf" title="Capstone Report PDF"></iframe>
   </section>
 
+      </div>
+  <p class="slides-link"><a href="files/Business_Analytics_Consulting_Capstone_Project.pdf" target="_blank" rel="noopener">Read the report as a PDF</a></p>
+    </article>
+
+  </main>
+
+  <button type="button" class="back-to-top" aria-label="Back to top">&#8593;</button>
+  <script>
+    const topButton = document.querySelector('.back-to-top');
+    window.addEventListener('scroll', () => {
+      topButton.classList.toggle('show', window.scrollY > 300);
+    });
+    topButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+  <script>
+    // Slides: images/slides/Slide1.png, Slide2.png, and so on (.PNG and .jpg also work)
+    (function () {
+      const deck = document.querySelector('.deck');
+      const img = deck.querySelector('.deck-img');
+      const count = deck.querySelector('.deck-count');
+      const prev = deck.querySelector('.deck-prev');
+      const next = deck.querySelector('.deck-next');
+      const types = ['png', 'PNG', 'jpg', 'JPG'];
+      const slides = [];
+      let current = 0;
+
+      function show(i) {
+        if (!slides.length) return;
+        current = Math.max(0, Math.min(i, slides.length - 1));
+        img.src = slides[current];
+        img.alt = 'Slide ' + (current + 1);
+        count.textContent = (current + 1) + ' / ' + slides.length;
+        prev.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+      }
+
+      function showEmpty() {
+        img.style.display = 'none';
+        deck.querySelector('.deck-empty').style.display = 'block';
+        deck.querySelector('.deck-controls').style.display = 'none';
+      }
+
+      // Load slides one by one until the next number is missing
+      function load(number, type) {
+        const src = 'images/capstone/slide' + number + '.' + types[type];
+        const test = new Image();
+        test.onload = () => {
+          slides.push(src);
+          show(current);
+          load(number + 1, 0);
+        };
+        test.onerror = () => {
+          if (type + 1 < types.length) load(number, type + 1);
+          else if (!slides.length) showEmpty();
+        };
+        test.src = src;
+      }
+
+      prev.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      deck.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+
+      let startX = 0;
+      deck.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      deck.addEventListener('touchend', e => {
+        const moved = e.changedTouches[0].clientX - startX;
+        if (Math.abs(moved) > 40) show(current + (moved < 0 ? 1 : -1));
+      }, { passive: true });
+
+      load(1, 0);
+    })();
+  </script>
+
 </body>
-  <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7e718e7fbddb4cd3a633c2df3606669f"}'></script>
-  <script src="js/slider.js"></script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7e718e7fbddb4cd3a633c2df3606669f"}'></script>
+<script src="js/slider.js"></script>
 </html>
