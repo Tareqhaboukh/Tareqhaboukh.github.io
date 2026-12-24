@@ -205,6 +205,15 @@
     .back-to-top.show { opacity: 0.85; visibility: visible; }
     .back-to-top { right: max(12px, calc(50% - 660px)); }
     @media (max-width: 768px) { .back-to-top { right: 12px; bottom: 110px; } }
+
+
+    .deck-frame { aspect-ratio: 16 / 9; background: #222; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+    .deck .deck-img { width: 100%; height: 100%; margin: 0; object-fit: contain; }
+    .deck-empty { display: none; color: white; text-align: center; padding: 20px; }
+    .deck-controls { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 8px; }
+    .deck-controls button { width: 88px; height: 30px; border: 1px solid #217346; border-radius: 2px; background: #217346; color: white; font-size: 20px; cursor: pointer; transition: background-color 0.2s; }
+    .deck-controls button:hover:not(:disabled) { background: #185c37; border-color: #185c37; }
+    .deck-controls button:disabled { background: white; color: #9aa0a6; border-color: #ddd; cursor: default; }
   </style>
 </head>
 <body>
@@ -246,6 +255,21 @@
         <h2>Project description</h2>
         <p>This project uses the UCI Heart Disease dataset, which has records for 303 patients. The goal is to build a model that predicts whether a patient has heart disease.</p>
         <p>Python is used to explore and prepare the data, select the most useful features and compare five models: logistic regression, naive Bayes, SVM, random forest and a neural network. Logistic regression was chosen as the final model, with 85% cross-validation accuracy and 87% test accuracy.</p>
+        
+        <h2>Findings</h2>
+        <div class="deck" tabindex="0" aria-label="Presentation slides"
+            data-folder="images/slides">
+          <div class="deck-frame">
+            <img class="deck-img" alt="">
+            <p class="deck-empty">Slides are not available.</p>
+          </div>
+          <div class="deck-controls">
+            <button type="button" class="deck-prev" aria-label="Previous slide">&larr;</button>
+            <span class="deck-count" aria-live="polite"></span>
+            <button type="button" class="deck-next" aria-label="Next slide">&rarr;</button>
+          </div>
+        </div>
+        
         <p><a href="files/classification-report.pdf" target="_blank" rel="noopener noreferrer">Read the IEEE format report (PDF)</a></p>        
         
         <h2>Notebook</h2>
@@ -1895,9 +1919,68 @@ Features used (14): [&#x27;age&#x27;, &#x27;trestbps&#x27;, &#x27;chol&#x27;, &#
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   </script>
+  <script>
+    // Slides: images/slides/Slide1.png, Slide2.png, and so on (.PNG and .jpg also work)
+    (function () {
+      const deck = document.querySelector('.deck');
+      const img = deck.querySelector('.deck-img');
+      const count = deck.querySelector('.deck-count');
+      const prev = deck.querySelector('.deck-prev');
+      const next = deck.querySelector('.deck-next');
+      const types = ['png', 'PNG', 'jpg', 'JPG'];
+      const slides = [];
+      let current = 0;
 
+      function show(i) {
+        if (!slides.length) return;
+        current = Math.max(0, Math.min(i, slides.length - 1));
+        img.src = slides[current];
+        img.alt = 'Slide ' + (current + 1);
+        count.textContent = (current + 1) + ' / ' + slides.length;
+        prev.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+      }
+
+      function showEmpty() {
+        img.style.display = 'none';
+        deck.querySelector('.deck-empty').style.display = 'block';
+        deck.querySelector('.deck-controls').style.display = 'none';
+      }
+
+      // Load slides one by one until the next number is missing
+      function load(number, type) {
+        const src = 'images/classification/slide' + number + '.' + types[type];
+        const test = new Image();
+        test.onload = () => {
+          slides.push(src);
+          show(current);
+          load(number + 1, 0);
+        };
+        test.onerror = () => {
+          if (type + 1 < types.length) load(number, type + 1);
+          else if (!slides.length) showEmpty();
+        };
+        test.src = src;
+      }
+
+      prev.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      deck.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') show(current - 1);
+        if (e.key === 'ArrowRight') show(current + 1);
+      });
+
+      let startX = 0;
+      deck.addEventListener('touchstart', e => { startX = e.changedTouches[0].clientX; }, { passive: true });
+      deck.addEventListener('touchend', e => {
+        const moved = e.changedTouches[0].clientX - startX;
+        if (Math.abs(moved) > 40) show(current + (moved < 0 ? 1 : -1));
+      }, { passive: true });
+
+      load(1, 0);
+    })();
+  </script>
 </body>
-
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7e718e7fbddb4cd3a633c2df3606669f"}'></script>
 <script src="js/slider.js"></script>
 </html>
